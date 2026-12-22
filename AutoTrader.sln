@@ -12,6 +12,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		.editorconfig = .editorconfig
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pandorax.AutoTrader.Tests", "tests\Pandorax.AutoTrader.Tests\Pandorax.AutoTrader.Tests.csproj", "{5D602B1D-2CC0-4142-9A5B-7CB52D47D066}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -22,12 +26,17 @@ Global
 		{4FEC7F2F-68CB-484B-B8B8-73E480995BB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4FEC7F2F-68CB-484B-B8B8-73E480995BB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4FEC7F2F-68CB-484B-B8B8-73E480995BB1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D602B1D-2CC0-4142-9A5B-7CB52D47D066}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D602B1D-2CC0-4142-9A5B-7CB52D47D066}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D602B1D-2CC0-4142-9A5B-7CB52D47D066}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D602B1D-2CC0-4142-9A5B-7CB52D47D066}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{4FEC7F2F-68CB-484B-B8B8-73E480995BB1} = {4823AB02-7332-476F-AA3E-D6AE2FE0DB69}
+		{5D602B1D-2CC0-4142-9A5B-7CB52D47D066} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {EBC93B9D-EFEA-4CFA-B630-4ED8FBCC0077}

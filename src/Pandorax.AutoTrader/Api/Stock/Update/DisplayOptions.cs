@@ -14,8 +14,8 @@ public class DisplayOptions
     [JsonProperty("excludeMot")]
     public Optional<bool> ExcludeMot { get; set; }
 
-    [JsonProperty("excludePreviousOwners")]
-    public Optional<bool> ExcludePreviousOwners { get; set; }
+    [JsonProperty("excludeOwners")]
+    public Optional<bool> ExcludeOwners { get; set; }
 
     [JsonProperty("excludeStrapline")]
     public Optional<bool> ExcludeStrapline { get; set; }
