@@ -96,7 +96,7 @@ public partial class Vehicle
     public int? EngineTorqueNm { get; set; }
 
     [JsonProperty("firstRegistrationDate")]
-    public DateOnly FirstRegistrationDate { get; set; }
+    public DateOnly? FirstRegistrationDate { get; set; }
 
     [JsonProperty("fuelCapacityLitres")]
     public double? FuelCapacityLitres { get; set; }

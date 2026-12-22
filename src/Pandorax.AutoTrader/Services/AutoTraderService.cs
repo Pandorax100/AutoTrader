@@ -189,14 +189,14 @@ namespace Pandorax.AutoTrader.Services
 
             using HttpResponseMessage response = await _client.GetAsync(url);
 
-            string body = await response.Content.ReadAsStringAsync();
-
             if (!response.IsSuccessStatusCode)
             {
-                throw new AutoTraderRequestException(response.StatusCode, VehicleResponseReader.ReadWarnings(body));
+                throw new AutoTraderRequestException(
+                    response.StatusCode,
+                    await VehicleResponseReader.ReadWarningsAsync(response.Content));
             }
 
-            return VehicleResponseReader.Read(body);
+            return await VehicleResponseReader.ReadAsync(response.Content);
         }
     }
 }

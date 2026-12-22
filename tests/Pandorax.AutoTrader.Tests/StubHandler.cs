@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text;
 
 namespace Pandorax.AutoTrader.Tests;
@@ -10,11 +11,13 @@ internal sealed class StubHandler : HttpMessageHandler
 {
     private readonly HttpStatusCode _status;
     private readonly string? _body;
+    private readonly string _contentType;
 
-    public StubHandler(HttpStatusCode status, string? body)
+    public StubHandler(HttpStatusCode status, string? body, string contentType)
     {
         _status = status;
         _body = body;
+        _contentType = contentType;
     }
 
     public HttpRequestMessage? LastRequest { get; private set; }
@@ -34,7 +37,8 @@ internal sealed class StubHandler : HttpMessageHandler
 
         if (_body is not null)
         {
-            response.Content = new StringContent(_body, Encoding.UTF8, "application/json");
+            response.Content = new ByteArrayContent(Encoding.UTF8.GetBytes(_body));
+            response.Content.Headers.ContentType = MediaTypeHeaderValue.Parse(_contentType);
         }
 
         return response;

@@ -15,10 +15,12 @@ internal static class VehicleResponseReader
 {
     private const string ErrorPrefix = "AutoTrader's response couldn't be read: ";
 
-    public static VehicleListResult Read(string json)
+    public static async Task<VehicleListResult> ReadAsync(HttpContent content)
     {
         try
         {
+            string json = await content.ReadAsStringAsync();
+
             CheckLayout(JObject.Parse(json));
 
             // Deserialize the original text, because the JObject may already have converted its dates.
@@ -35,15 +37,17 @@ internal static class VehicleResponseReader
     /// <summary>
     /// Reads the warnings from an error response, or returns an empty list if there are none that can be read.
     /// </summary>
-    public static IReadOnlyList<AutoTraderWarning> ReadWarnings(string body)
+    public static async Task<IReadOnlyList<AutoTraderWarning>> ReadWarningsAsync(HttpContent content)
     {
         try
         {
+            string body = await content.ReadAsStringAsync();
+
             return JObject.Parse(body)["warnings"] is JArray warnings
                 ? warnings.OfType<JObject>().Select(x => x.ToObject<AutoTraderWarning>()!).ToList()
                 : Array.Empty<AutoTraderWarning>();
         }
-        catch (JsonException)
+        catch (Exception exception) when (exception is JsonException or InvalidOperationException)
         {
             return Array.Empty<AutoTraderWarning>();
         }
@@ -62,10 +66,12 @@ internal static class VehicleResponseReader
         }
     }
 
+    // HttpContent throws InvalidOperationException if it doesn't recognise the response's encoding.
     // Newtonsoft.Json doesn't wrap exceptions from this package's converters, which throw the last four types.
     private static bool IsReadError(Exception exception)
     {
         return exception is JsonException
+            or InvalidOperationException
             or ArgumentException
             or FormatException
             or InvalidCastException

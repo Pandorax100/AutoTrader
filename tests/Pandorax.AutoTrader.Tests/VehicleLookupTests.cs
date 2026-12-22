@@ -127,6 +127,29 @@ public class VehicleLookupTests
         Assert.Equal($"AutoTrader returned {(int)status} ({status}).", exception.Message);
     }
 
+    [Fact]
+    public async Task Keeps_the_status_when_an_error_has_an_unknown_encoding()
+    {
+        var (service, _) = TestService.Create("{}", HttpStatusCode.BadGateway, "text/html; charset=utf8");
+
+        var exception = await Assert.ThrowsAsync<AutoTraderRequestException>(() => service.GetVehicleDataAsync(1, "AB12CDE"));
+
+        Assert.Equal(HttpStatusCode.BadGateway, exception.StatusCode);
+        Assert.Empty(exception.Warnings);
+    }
+
+    [Fact]
+    public async Task Throws_when_a_successful_response_has_an_unknown_encoding()
+    {
+        var (service, _) = TestService.Create(
+            TestJson.Quote("{'results':[]}"),
+            contentType: "application/json; charset=utf8");
+
+        var exception = await Assert.ThrowsAsync<AutoTraderResponseException>(() => service.GetVehicleDataAsync(1, "AB12CDE"));
+
+        Assert.NotNull(exception.InnerException);
+    }
+
     private static Task<VehicleListResult> LookUpAsync(string? body, HttpStatusCode status = HttpStatusCode.OK)
     {
         var (service, _) = TestService.Create(body is null ? null : TestJson.Quote(body), status);

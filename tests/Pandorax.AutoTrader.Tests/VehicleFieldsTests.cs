@@ -31,6 +31,17 @@ public class VehicleFieldsTests
         Assert.Equal(100000, vehicle.ManufacturerWarrantyBatteryDistanceMiles);
     }
 
+    [Theory]
+    [InlineData("{'vehicle':{'firstRegistrationDate':null}}")]
+    [InlineData("{'vehicle':{}}")]
+    public async Task Leaves_an_unknown_registration_date_empty(string json)
+    {
+        VehicleResult result = await ReadResultAsync(json);
+
+        // Boxed so this compares with null whether or not the property is nullable.
+        Assert.Null((object?)result.Vehicle.FirstRegistrationDate);
+    }
+
     [Fact]
     public async Task Reads_the_added_feature_fields()
     {
