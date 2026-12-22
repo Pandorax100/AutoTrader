@@ -8,17 +8,14 @@ public partial class Vehicle
     [JsonProperty("axles")]
     public int? Axles { get; set; }
 
+    [JsonProperty("badgeEngineSizeCC")]
+    public double? BadgeEngineSizeCC { get; set; }
+
     [JsonProperty("badgeEngineSizeLitres")]
     public double? BadgeEngineSizeLitres { get; set; }
 
     [JsonProperty("batteryCapacityKWH")]
     public double? BatteryCapacityKwh { get; set; }
-
-    [JsonProperty("batteryChargeTime")]
-    public string? BatteryChargeTime { get; set; }
-
-    [JsonProperty("batteryQuickChargeTime")]
-    public string? BatteryQuickChargeTime { get; set; }
 
     [JsonProperty("batteryRangeMiles")]
     public int? BatteryRangeMiles { get; set; }
@@ -40,6 +37,9 @@ public partial class Vehicle
 
     [JsonProperty("cabType")]
     public string? CabType { get; set; }
+
+    [JsonProperty("chargePortLocation")]
+    public string? ChargePortLocation { get; set; }
 
     [JsonProperty("co2EmissionGPKM")]
     public int? Co2EmissionGpkm { get; set; }
@@ -161,11 +161,32 @@ public partial class Vehicle
     [JsonProperty("make")]
     public string? Make { get; set; }
 
+    [JsonProperty("manufacturerWarrantyBatteryDistanceMiles")]
+    public int? ManufacturerWarrantyBatteryDistanceMiles { get; set; }
+
+    [JsonProperty("manufacturerWarrantyBatteryDurationYears")]
+    public int? ManufacturerWarrantyBatteryDurationYears { get; set; }
+
+    [JsonProperty("manufacturerWarrantyCorrosionDurationYears")]
+    public int? ManufacturerWarrantyCorrosionDurationYears { get; set; }
+
+    [JsonProperty("manufacturerWarrantyPaintworkDurationYears")]
+    public int? ManufacturerWarrantyPaintworkDurationYears { get; set; }
+
+    [JsonProperty("manufacturerWarrantyStandardDistanceMiles")]
+    public int? ManufacturerWarrantyStandardDistanceMiles { get; set; }
+
+    [JsonProperty("manufacturerWarrantyStandardDurationYears")]
+    public int? ManufacturerWarrantyStandardDurationYears { get; set; }
+
     [JsonProperty("minimumKerbWeightKG")]
     public int? MinimumKerbWeightKg { get; set; }
 
     [JsonProperty("model")]
     public string? Model { get; set; }
+
+    [JsonProperty("mvrisCode")]
+    public string? MvrisCode { get; set; }
 
     [JsonProperty("oem")]
     public Oem Oem { get; set; } = new();
@@ -232,6 +253,9 @@ public partial class Vehicle
 
     [JsonProperty("valves")]
     public int? Valves { get; set; }
+
+    [JsonProperty("vehicleExciseDutyWithoutSupplementGBP")]
+    public int? VehicleExciseDutyWithoutSupplementGbp { get; set; }
 
     [JsonProperty("vehicleType")]
     public VehicleType? VehicleType { get; set; }

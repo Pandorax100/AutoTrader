@@ -68,7 +68,6 @@ public interface IAutoTraderService
     /// <param name="vehicleRegistration">The registration to look up. Spaces are removed.</param>
     /// <param name="includeMots">Whether to include MOT tests.</param>
     /// <param name="includeFeatures">Whether to include the vehicle's features.</param>
-    /// <param name="includeBasicVehicleCheck">Whether to include a basic vehicle check.</param>
     /// <param name="includeFullVehicleCheck">Whether to include a full vehicle check.</param>
     /// <returns>
     /// A task representing the asynchronous operation. The result of the task is AutoTrader's response, whose
@@ -81,6 +80,5 @@ public interface IAutoTraderService
         string vehicleRegistration,
         bool includeMots = false,
         bool includeFeatures = false,
-        bool includeBasicVehicleCheck = false,
         bool includeFullVehicleCheck = false);
 }

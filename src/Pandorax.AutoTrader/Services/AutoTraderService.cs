@@ -173,7 +173,6 @@ namespace Pandorax.AutoTrader.Services
             string vehicleRegistration,
             bool includeMots = false,
             bool includeFeatures = false,
-            bool includeBasicVehicleCheck = false,
             bool includeFullVehicleCheck = false)
         {
             ArgumentNullException.ThrowIfNull(vehicleRegistration);
@@ -186,7 +185,6 @@ namespace Pandorax.AutoTrader.Services
                 vehicleRegistration,
                 includeMots,
                 includeFeatures,
-                includeBasicVehicleCheck,
                 includeFullVehicleCheck);
 
             using HttpResponseMessage response = await _client.GetAsync(url);

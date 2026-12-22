@@ -5,10 +5,10 @@ namespace Pandorax.AutoTrader.Api.VehicleCheck;
 public class BasicVehicleCheck
 {
     [JsonProperty("exported")]
-    public bool Exported { get; set; }
+    public bool? Exported { get; set; }
 
     [JsonProperty("imported")]
-    public bool Imported { get; set; }
+    public bool? Imported { get; set; }
 
     [JsonProperty("insuranceWriteoffCategory")]
     public string? InsuranceWriteoffCategory { get; set; }
@@ -20,10 +20,10 @@ public class BasicVehicleCheck
     public int? PreviousOwners { get; set; }
 
     [JsonProperty("scrapped")]
-    public bool Scrapped { get; set; }
+    public bool? Scrapped { get; set; }
 
     [JsonProperty("stolen")]
-    public bool Stolen { get; set; }
+    public bool? Stolen { get; set; }
 
     [JsonProperty("v5cs")]
     public List<V5C> V5Cs { get; set; } = new();

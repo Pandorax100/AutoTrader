@@ -24,4 +24,19 @@ public class Feature
 
     [JsonProperty("factoryFitted")]
     public bool? FactoryFitted { get; set; }
+
+    [JsonProperty("factoryCodes")]
+    public List<string>? FactoryCodes { get; set; }
+
+    [JsonProperty("rarityRating")]
+    public string? RarityRating { get; set; }
+
+    [JsonProperty("valueRating")]
+    public string? ValueRating { get; set; }
+
+    [JsonProperty("finish")]
+    public string? Finish { get; set; }
+
+    [JsonProperty("genericFinish")]
+    public string? GenericFinish { get; set; }
 }

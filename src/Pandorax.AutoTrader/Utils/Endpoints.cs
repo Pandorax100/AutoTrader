@@ -55,7 +55,6 @@ public static class Endpoints
         string vehicleRegistration,
         bool includeMots,
         bool includeFeatures,
-        bool includeBasicVehicleCheck,
         bool includeFullVehicleCheck)
     {
         var query = HttpUtility.ParseQueryString(string.Empty);
@@ -70,11 +69,6 @@ public static class Endpoints
         if (includeFeatures)
         {
             query.Add("features", "true");
-        }
-
-        if (includeBasicVehicleCheck)
-        {
-            query.Add("basicVehicleCheck", "true");
         }
 
         if (includeFullVehicleCheck)

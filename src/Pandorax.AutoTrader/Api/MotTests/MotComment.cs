@@ -10,6 +10,6 @@ public class MotComment
     [JsonProperty("text")]
     public string Text { get; set; } = string.Empty;
 
-    [JsonProperty("dangerours")]
-    public bool Dangerous { get; set; }
+    [JsonProperty("dangerous")]
+    public bool? Dangerous { get; set; }
 }
