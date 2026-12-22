@@ -3,28 +3,38 @@ using Pandorax.AutoTrader.Api.Notifications;
 
 namespace Pandorax.AutoTrader.Converters;
 
-internal class StockEventSourceConverter : JsonConverter<StockEventSource>
+internal class StockEventSourceConverter : JsonConverter
 {
-    public override StockEventSource ReadJson(JsonReader reader, Type objectType, StockEventSource existingValue, bool hasExistingValue, JsonSerializer serializer)
+    public override bool CanConvert(Type objectType)
+    {
+        return objectType == typeof(StockEventSource) || objectType == typeof(StockEventSource?);
+    }
+
+    public override object? ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
     {
         return (string?)reader.Value switch
         {
+            null => null,
+            "AT_CONNECT" => StockEventSource.AtConnect,
+            "PORTAL" => StockEventSource.Portal,
             "FEED" => StockEventSource.Feed,
             "OTHER" => StockEventSource.Other,
-            "PORTAL" => StockEventSource.Portal,
-            "STOCK_MANAGEMENT_API" => StockEventSource.StockManagementApi,
-            _ => throw new ArgumentException("Cannot unmarshal type StockEventSource", nameof(reader)),
+
+            // A new source shouldn't stop the rest of the notification being read.
+            _ => StockEventSource.Unknown,
         };
     }
 
-    public override void WriteJson(JsonWriter writer, StockEventSource value, JsonSerializer serializer)
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
     {
         writer.WriteValue(value switch
         {
+            null => null,
+            StockEventSource.Unknown => "UNKNOWN",
+            StockEventSource.AtConnect => "AT_CONNECT",
+            StockEventSource.Portal => "PORTAL",
             StockEventSource.Feed => "FEED",
             StockEventSource.Other => "OTHER",
-            StockEventSource.Portal => "PORTAL",
-            StockEventSource.StockManagementApi => "STOCK_MANAGEMENT_API",
             _ => throw new ArgumentOutOfRangeException(nameof(value), "Cannot marshal type StockEventSource"),
         });
     }
