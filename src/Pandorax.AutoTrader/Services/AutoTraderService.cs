@@ -167,7 +167,8 @@ namespace Pandorax.AutoTrader.Services
             return AutoTraderJsonSerializer.Deserialize<UploadImageResponse>(json)!;
         }
 
-        public async Task<VehicleRoot?> GetVehicleDataAsync(
+        /// <inheritdoc />
+        public async Task<VehicleListResult> GetVehicleDataAsync(
             int advertiserId,
             string vehicleRegistration,
             bool includeMots = false,
@@ -190,18 +191,14 @@ namespace Pandorax.AutoTrader.Services
 
             using HttpResponseMessage response = await _client.GetAsync(url);
 
-            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            string body = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
             {
-                return null;
+                throw new AutoTraderRequestException(response.StatusCode, VehicleResponseReader.ReadWarnings(body));
             }
 
-            response.EnsureSuccessStatusCode();
-
-            string json = await response.Content.ReadAsStringAsync();
-
-            VehicleRoot? deserialized = AutoTraderJsonSerializer.Deserialize<VehicleRoot>(json);
-
-            return deserialized;
+            return VehicleResponseReader.Read(body);
         }
     }
 }

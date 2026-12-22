@@ -61,7 +61,22 @@ public interface IAutoTraderService
 
     Task<UploadImageResponse> UploadImageAsync(int advertiserId, Stream stream, string contentType, string fileName);
 
-    Task<VehicleRoot?> GetVehicleDataAsync(
+    /// <summary>
+    /// Looks up a vehicle by its registration.
+    /// </summary>
+    /// <param name="advertiserId">This dealer's advertiser id.</param>
+    /// <param name="vehicleRegistration">The registration to look up. Spaces are removed.</param>
+    /// <param name="includeMots">Whether to include MOT tests.</param>
+    /// <param name="includeFeatures">Whether to include the vehicle's features.</param>
+    /// <param name="includeBasicVehicleCheck">Whether to include a basic vehicle check.</param>
+    /// <param name="includeFullVehicleCheck">Whether to include a full vehicle check.</param>
+    /// <returns>
+    /// A task representing the asynchronous operation. The result of the task is AutoTrader's response, whose
+    /// <see cref="VehicleListResult.Results"/> is empty if no vehicle was found.
+    /// </returns>
+    /// <exception cref="AutoTraderRequestException">AutoTrader rejected the request or failed to handle it.</exception>
+    /// <exception cref="AutoTraderResponseException">AutoTrader's response wasn't in a format this package can read.</exception>
+    Task<VehicleListResult> GetVehicleDataAsync(
         int advertiserId,
         string vehicleRegistration,
         bool includeMots = false,

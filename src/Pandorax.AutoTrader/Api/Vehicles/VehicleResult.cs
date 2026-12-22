@@ -5,7 +5,7 @@ using Pandorax.AutoTrader.Api.VehicleCheck;
 
 namespace Pandorax.AutoTrader.Api.Vehicles;
 
-public class VehicleRoot
+public class VehicleResult
 {
     [JsonProperty("vehicle")]
     public Vehicle Vehicle { get; set; } = null!;
