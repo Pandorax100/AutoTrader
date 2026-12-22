@@ -2,7 +2,7 @@ using Newtonsoft.Json;
 
 namespace Pandorax.AutoTrader.Api.Stock.Common;
 
-public class AutoTraderMessage
+public class AutoTraderWarning
 {
     [JsonProperty("feature")]
     public string? Feature { get; set; }

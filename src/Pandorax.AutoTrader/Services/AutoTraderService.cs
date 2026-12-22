@@ -89,7 +89,7 @@ namespace Pandorax.AutoTrader.Services
             return new UpdateStockResponse
             {
                 Success = response.IsSuccessStatusCode,
-                Messages = deserialised?.Messages ?? new List<AutoTraderMessage>(),
+                Warnings = deserialised?.Warnings ?? new List<AutoTraderWarning>(),
                 AutoTraderVehicleData = deserialised,
             };
         }
@@ -117,7 +117,7 @@ namespace Pandorax.AutoTrader.Services
             return new UpdateStockResponse
             {
                 Success = response.IsSuccessStatusCode,
-                Messages = deserialized?.Messages ?? new List<AutoTraderMessage>(),
+                Warnings = deserialized?.Warnings ?? new List<AutoTraderWarning>(),
                 AutoTraderVehicleData = deserialized,
             };
         }

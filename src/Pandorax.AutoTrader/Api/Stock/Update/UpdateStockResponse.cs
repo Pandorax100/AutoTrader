@@ -7,7 +7,7 @@ public class UpdateStockResponse
 {
     public bool Success { get; set; }
 
-    public List<AutoTraderMessage> Messages { get; set; } = new();
+    public List<AutoTraderWarning> Warnings { get; set; } = new();
 
     public AutoTraderVehicleData? AutoTraderVehicleData { get; set; }
 }

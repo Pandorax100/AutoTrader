@@ -13,8 +13,8 @@ public class VehicleRoot
     [JsonProperty("check")]
     public BasicVehicleCheck? Check { get; set; }
 
-    [JsonProperty("messages")]
-    public List<AutoTraderMessage>? Messages { get; set; }
+    [JsonProperty("warnings")]
+    public List<AutoTraderWarning>? Warnings { get; set; }
 
     [JsonProperty("features")]
     public List<Feature>? Features { get; set; }

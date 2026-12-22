@@ -26,6 +26,6 @@ public class AutoTraderVehicleData
     [JsonProperty("vehicle")]
     public Vehicle? Vehicle { get; set; }
 
-    [JsonProperty("messages")]
-    public List<AutoTraderMessage>? Messages { get; set; }
+    [JsonProperty("warnings")]
+    public List<AutoTraderWarning>? Warnings { get; set; }
 }
